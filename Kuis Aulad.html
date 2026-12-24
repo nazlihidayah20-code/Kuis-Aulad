@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petualangan Tauhid &amp; Adab Anak</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--malam:#14325c;--langit:#7fd0f0;--pasir:#ffe7b0;--daun:#2f9e6e;--daun-t:#1f7a53;--emas:#ffc53d;--merah:#d9485f;--kertas:#fffaf0;--tinta:#22304a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--tinta);font:500 17px/1.5 "Baloo 2","Trebuchet MS",system-ui,sans-serif;background:linear-gradient(#7fd0f0,#cfefff 55%,#ffe7b0) fixed}
+.langit{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.awan{position:absolute;width:120px;height:36px;border-radius:40px;background:#fff;opacity:.8;animation:geser 60s linear infinite}
+.awan::before{content:"";position:absolute;left:24px;top:-22px;width:56px;height:56px;border-radius:50%;background:#fff}
+@keyframes geser{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
+.bukit{position:absolute;bottom:0;left:0;width:100%;height:22vh}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+header b{font-size:1.05rem;color:var(--malam)}
+header div{display:flex;gap:6px}
+.kartu{background:var(--kertas);border:4px solid var(--malam);border-radius:24px;padding:22px;box-shadow:0 8px 0 rgba(20,50,92,.25)}
+h1{font-weight:800;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.15;text-align:center;color:var(--malam);margin:4px 0}
+h2{margin:6px 0 14px;font-size:1.35rem;line-height:1.35;color:var(--malam)}
+.tengah{text-align:center}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;font:inherit;padding:11px 14px;border:3px solid #b9c7dd;border-radius:14px;background:#fff;color:inherit}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:14px;padding:11px 18px;background:#e4ecf7;color:var(--malam)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--emas);outline-offset:2px}
+button:disabled{cursor:default}
+.utama{background:var(--daun);color:#fff;box-shadow:0 5px 0 var(--daun-t)}
+.utama:active{transform:translateY(3px);box-shadow:0 2px 0 var(--daun-t)}
+.bahaya{background:var(--merah);color:#fff}
+.lebar{width:100%;margin-top:18px;font-size:1.15rem}
+.kecil{padding:7px 12px;font-size:.9rem}
+.peta{display:flex;justify-content:space-between;align-items:center;gap:3px;margin-bottom:12px}
+.titik{flex:1;max-width:44px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;background:#fff;border:3px solid var(--malam)}
+.titik.kini{background:var(--emas);animation:lompat 1s ease-in-out infinite}
+.titik.benar{background:var(--daun);color:#fff}
+.titik.salah{background:var(--merah);color:#fff}
+@keyframes lompat{50%{transform:translateY(-5px)}}
+.info{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.95rem}
+.arab{font-family:Amiri,"Traditional Arabic","Noto Naskh Arabic",serif;direction:rtl;line-height:2.1;font-size:1.5rem}
+p.arab{text-align:center;background:#fff1c9;border-radius:16px;padding:8px 14px;margin:0 0 14px;font-size:1.85rem}
+.opsi{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-top:10px;background:#fff;border:3px solid #b9c7dd;color:var(--tinta)}
+.opsi:not(:disabled):hover{border-color:var(--malam);background:#eef7ff}
+.opsi .huruf{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--malam);color:#fff}
+.opsi span:last-child{flex:1}
+.opsi.benar{border-color:var(--daun);background:#dcf5e8}
+.opsi.salah{border-color:var(--merah);background:#fde3e7}
+.pesan{margin-top:14px;padding:11px 14px;border-radius:14px;background:#fff1c9;font-weight:700}
+.bintang{font-size:3rem;color:var(--emas);letter-spacing:8px;-webkit-text-stroke:2px var(--malam)}
+.skor{font-size:3.4rem;font-weight:800;line-height:1.1;color:var(--malam)}
+.baris{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tabel{overflow-x:auto;margin-top:12px;border:2px solid #b9c7dd;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #dde5f0;white-space:nowrap}
+th{background:var(--malam);color:#fff}
+dialog{border:4px solid var(--malam);border-radius:20px;padding:20px;max-width:min(92vw,360px);background:var(--kertas);color:var(--tinta)}
+dialog::backdrop{background:rgba(20,50,92,.6)}
+.konfeti{position:fixed;top:-12px;width:10px;height:14px;z-index:5;pointer-events:none;animation:jatuh linear forwards}
+@keyframes jatuh{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.konfeti{display:none}}
+</style>
+</head>
+<body>
+<div class="langit" aria-hidden="true">
+  <i class="awan" style="top:8%"></i><i class="awan" style="top:38%;animation-delay:-25s;animation-duration:80s"></i><i class="awan" style="top:66%;animation-delay:-48s"></i>
+  <svg class="bukit" viewBox="0 0 800 200" preserveAspectRatio="none"><path fill="#8fd19e" d="M0 120Q150 30 320 110T640 90T800 100V200H0Z"/><path fill="#4cae78" d="M0 160Q200 90 420 160T800 140V200H0Z"/></svg>
+</div>
+
+<main>
+  <header>
+    <b>🧭 Petualangan Tauhid</b>
+    <div>
+      <button class="kecil" id="btnSuara" aria-label="Nyalakan atau matikan suara">🔊</button>
+      <button class="kecil" id="btnGuru">👩‍🏫 Rekap Guru</button>
+    </div>
+  </header>
+
+  <section class="kartu" id="layarAwal">
+    <div class="tengah" style="font-size:3.2rem" aria-hidden="true">🕌🌴🗺️</div>
+    <h1>Petualangan Tauhid &amp; Adab Anak</h1>
+    <p class="tengah">Lewati 10 pos, kumpulkan poin, dan raih bintangmu!<br>Awali dengan <b>Bismillah</b>.</p>
+    <form id="formAwal">
+      <label for="nama">Nama Santri</label>
+      <input id="nama" maxlength="60" autocomplete="off" placeholder="Tulis namamu" required>
+      <label for="kelas">Kelas</label>
+      <input id="kelas" maxlength="20" autocomplete="off" placeholder="Contoh: 3A" required>
+      <button class="utama lebar">Mulai Petualangan 🚀</button>
+    </form>
+    <div class="pesan" id="kotakLanjut" hidden>
+      <span id="teksLanjut"></span>
+      <div class="baris"><button class="utama kecil" id="btnLanjut">Lanjutkan</button><button class="kecil" id="btnBuang">Buang</button></div>
+    </div>
+  </section>
+
+  <section id="layarKuis" hidden>
+    <div class="peta" id="peta" aria-hidden="true"></div>
+    <div class="kartu">
+      <div class="info"><span id="nomor"></span><span id="poin"></span></div>
+      <h2 id="soal" tabindex="-1"></h2>
+      <p class="arab" id="arab" lang="ar" hidden></p>
+      <div id="opsi"></div>
+      <div class="baris"><button class="kecil" id="btnPetunjuk">💡 Petunjuk</button></div>
+      <div class="pesan" id="petunjuk" hidden></div>
+      <div class="pesan" id="umpan" role="status" hidden></div>
+      <button class="utama lebar" id="btnLanjutSoal" hidden></button>
+    </div>
+  </section>
+
+  <section class="kartu tengah" id="layarHasil" hidden>
+    <div class="bintang" id="bintang"></div>
+    <h1 id="judulHasil"></h1>
+    <p id="identitas"></p>
+    <div class="skor" id="skor"></div>
+    <p id="rincian"></p>
+    <div class="pesan" id="statusKirim" role="status"></div>
+    <button class="utama lebar" id="btnUlang">Santri Berikutnya ➜</button>
+    <div class="baris" style="justify-content:center"><button class="kecil" id="btnBahas">📖 Lihat pembahasan</button></div>
+    <div id="bahas" style="text-align:left" hidden></div>
+  </section>
+
+  <section class="kartu" id="layarGuru" hidden>
+    <h2>👩‍🏫 Rekap Guru</h2>
+    <p>Data di bawah ini hanya hasil yang dikerjakan di perangkat dan browser ini.</p>
+    <label for="saring">Saring kelas</label>
+    <select id="saring"></select>
+    <p><b id="ringkas"></b></p>
+    <div class="tabel"><table>
+      <thead><tr><th>Waktu</th><th>Nama</th><th>Kelas</th><th>Skor</th><th>Benar</th><th>Terkirim</th></tr></thead>
+      <tbody id="isiTabel"></tbody>
+    </table></div>
+    <div class="baris">
+      <button class="utama" id="btnCsv">⬇️ Ekspor CSV</button>
+      <button id="btnKirimUlang">📤 Kirim yang tertunda</button>
+      <button class="bahaya" id="btnHapus">🗑️ Hapus data lokal</button>
+    </div>
+    <label for="urlGas">URL Web App Google Apps Script (perangkat ini)</label>
+    <input id="urlGas" type="url" placeholder="https://script.google.com/macros/s/..../exec">
+    <div class="baris"><button id="btnSimpanUrl">Simpan URL</button><button id="btnTutup">⬅️ Kembali</button></div>
+    <div class="pesan" id="pesanGuru" role="status" hidden></div>
+  </section>
+</main>
+
+<dialog id="dialogPin">
+  <form method="dialog" id="formPin">
+    <label for="pin">Masukkan PIN Guru</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+    <p id="pinSalah" style="color:var(--merah)" hidden>PIN belum tepat.</p>
+    <div class="baris"><button class="utama" value="ok">Buka</button><button type="button" id="btnBatalPin">Batal</button></div>
+  </form>
+</dialog>
+
+<script>
+/* ========== PENGATURAN: ubah bagian ini ========== */
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzNQfV26Krw9J4IiUy0bIn3p_2ogyHouViYXbW2QliYvNJZS-tS3Q-rSEGtH3S2weGb/exec";   // tempel URL Web App (berakhiran /exec) di sini
+const PIN_GURU = "1234";      // ganti PIN guru
+/* ================================================= */
+
+const POIN = 5;
+const SOAL = [
+ {q:"Siapa ya yang menciptakan jin dan manusia, termasuk kita semua?",o:["Nabi","Malaikat","Allah","Jin"],k:2,p:"Dia yang menciptakan langit, bumi, dan seluruh makhluk."},
+ {q:"Kenapa ya Allah menciptakan jin dan manusia di bumi ini?",o:["Supaya kita beribadah kepada Allah","Supaya kita bermain seharian penuh tanpa henti","Supaya kita mengumpulkan banyak harta","Supaya kita menjadi orang yang terkenal"],k:0,p:"Ingat, salat dan berdoa termasuk bagian dari tugas utama kita."},
+ {q:"Mana sikap yang menunjukkan adab yang baik kepada Rasulullah Shallallahu 'Alaihi Wasallam?",o:["Beribadah dengan cara yang tidak pernah dicontohkan Rasulullah ﷺ","Meminta atau berdoa kepada Rasulullah ﷺ","Tidak mau mengikuti petunjuk Rasulullah ﷺ","Memercayai dan membenarkan kabar yang disampaikan Rasulullah ﷺ"],k:3,p:"Rasulullah ﷺ selalu berkata benar. Bagaimana sikap kita terhadap ucapan beliau?"},
+ {q:"Artinya apa ya dari hadis berikut ini?",a:"مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",o:["Kalau mau kaya, kita harus rajin bekerja","Kalau Allah menginginkan kebaikan untuk seseorang, Allah akan membuatnya paham tentang agama","Kalau mau sehat, kita harus makan terus","Kalau mau main, kita harus belajar dulu"],k:1,p:"Perhatikan kata الدِّين (ad-din), artinya agama."},
+ {q:"Kalau Allah sedang menginginkan kebaikan untuk seseorang, anugerah apa yang Allah berikan kepadanya?",o:["Harta yang sangat banyak","Rumah yang besar sekali","Pemahaman tentang agama","Mobil yang mewah"],k:2,p:"Ingat lagi hadis di pos sebelumnya."},
+ {q:"Perbuatan apa yang bisa membuat amalan kebaikan menjadi batal atau terhapus?",o:["Beribadah kepada selain Allah","Berbuat syirik","Berdoa atau meminta kepada selain Allah","Semuanya benar"],k:3,p:"Baca semua pilihan dengan teliti. Apakah ada yang saling berhubungan?"},
+ {q:"Bacaan apa yang kita ucapkan ketika memakai pakaian?",o:["الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ","بِسْمِ اللَّهِ","الْحَمْدُ لِلَّهِ","الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ"],k:0,arabOpsi:true,p:"Cari kata كَسَانِي (kasaanii), artinya “memberiku pakaian”."},
+ {q:"Apa arti yang tepat dari potongan ayat ini?",a:"لَئِنْ أَشْرَكْتَ لَيَحْبَطَنَّ عَمَلُكَ",o:["Jika kamu berbuat syirik, maka sungguh amalanmu akan terhapus","Jika kamu berbuat syirik, maka amalanmu pasti diterima","Jika kamu tidak salat, maka amalanmu akan terhapus","Jika kamu berbuat syirik, maka amalanmu tidak akan terhapus"],k:0,p:"أَشْرَكْتَ (asyrakta) artinya “kamu berbuat syirik”."},
+ {q:"Siapa yang memberi kita kehidupan sehingga kita bisa bangun tidur hari ini dengan segar?",o:["Dokter","Allah","Ibu","Ayah"],k:1,p:"Ingat doa bangun tidur: kepada siapa kita memuji?"},
+ {q:"Benar atau Salah: Tauhid adalah syarat untuk masuk surga.",o:["Benar","Salah"],k:0,p:"Tauhid artinya mengesakan Allah."}
+];
+
+const $ = id => document.getElementById(id);
+const MAKS = SOAL.length * POIN;
+const K_HASIL = "tauhid_hasil_v1", K_SESI = "tauhid_sesi_v1", K_URL = "tauhid_url_v1", K_SUARA = "tauhid_suara_v1";
+
+/* ---------- penyimpanan ---------- */
+const cadangan = {};
+function baca(k, def){ try{ const v = localStorage.getItem(k); return v === null ? (cadangan[k] ?? def) : JSON.parse(v); }catch(e){ return cadangan[k] ?? def; } }
+function tulis(k, v){ cadangan[k] = v; try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+function buang(k){ delete cadangan[k]; try{ localStorage.removeItem(k); }catch(e){} }
+
+let sesi = null;
+
+function tampil(id){
+  ["layarAwal","layarKuis","layarHasil","layarGuru"].forEach(x => $(x).hidden = x !== id);
+  window.scrollTo(0,0);
+}
+function el(tag, teks, kelas){ const e = document.createElement(tag); if(teks !== undefined) e.textContent = teks; if(kelas) e.className = kelas; return e; }
+
+/* ---------- suara & konfeti ---------- */
+let suara = baca(K_SUARA, true), audio;
+function ikonSuara(){ $("btnSuara").textContent = suara ? "🔊" : "🔇"; }
+function bunyi(nada){
+  if(!suara) return;
+  try{
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    nada.forEach((f,i) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i*.12;
+      o.frequency.value = f; g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+.2);
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t+.2);
+    });
+  }catch(e){}
+}
+function konfeti(n){
+  for(let i=0;i<n;i++){
+    const c = el("i", undefined, "konfeti");
+    c.style.left = Math.random()*100+"vw";
+    c.style.background = ["#ffc53d","#2f9e6e","#d9485f","#3a8dde"][i%4];
+    c.style.animationDuration = 1.5+Math.random()*2+"s";
+    document.body.append(c); setTimeout(() => c.remove(), 3600);
+  }
+}
+
+/* ---------- kuis ---------- */
+function idBaru(){ return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8); }
+
+$("formAwal").addEventListener("submit", e => {
+  e.preventDefault();
+  const nama = $("nama").value.trim(), kelas = $("kelas").value.trim().toUpperCase();
+  if(!nama || !kelas){ ($("nama").value.trim() ? $("kelas") : $("nama")).value = ""; $("formAwal").reportValidity(); return; }
+  sesi = {id:idBaru(), nama, kelas, i:0, jawab:[]};
+  tulis(K_SESI, sesi);
+  tampilSoal();
+});
+
+const jumlahBenar = j => j.filter((x,i) => x === SOAL[i].k).length;
+
+function gambarPeta(){
+  $("peta").replaceChildren(...SOAL.map((s,i) => {
+    const j = sesi.jawab[i];
+    const kelas = j === undefined ? (i === sesi.i ? " kini" : "") : (j === s.k ? " benar" : " salah");
+    return el("div", j === undefined ? i+1 : (j === s.k ? "★" : "✗"), "titik"+kelas);
+  }));
+}
+
+function tampilSoal(){
+  tampil("layarKuis");
+  const s = SOAL[sesi.i];
+  $("nomor").textContent = `Soal ${sesi.i+1} dari ${SOAL.length} (${POIN} Poin)`;
+  $("soal").textContent = s.q;
+  $("arab").hidden = !s.a; $("arab").textContent = s.a || "";
+  $("petunjuk").hidden = true; $("petunjuk").textContent = "💡 " + s.p;
+  $("btnPetunjuk").hidden = false;
+  $("umpan").hidden = true; $("btnLanjutSoal").hidden = true;
+  $("opsi").replaceChildren(...s.o.map((teks,n) => {
+    const b = el("button", undefined, "opsi");
+    b.type = "button";
+    const isi = el("span", teks, s.arabOpsi ? "arab" : "");
+    if(s.arabOpsi) isi.lang = "ar";
+    b.append(el("span", "ABCD"[n], "huruf"), isi);
+    b.onclick = () => jawab(n);
+    return b;
+  }));
+  gambarPeta();
+  $("poin").textContent = `⭐ ${jumlahBenar(sesi.jawab)*POIN} poin`;
+  if(sesi.jawab[sesi.i] !== undefined) kunci(sesi.jawab[sesi.i]); else $("soal").focus({preventScroll:true});
+}
+
+function jawab(n){
+  if(sesi.jawab[sesi.i] !== undefined) return;
+  sesi.jawab[sesi.i] = n;
+  tulis(K_SESI, sesi);
+  const tepat = n === SOAL[sesi.i].k;
+  bunyi(tepat ? [523,659,784] : [300,220]);
+  if(tepat) konfeti(24);
+  kunci(n);
+}
+
+function kunci(n){
+  const s = SOAL[sesi.i];
+  [...$("opsi").children].forEach((b,i) => {
+    b.disabled = true;
+    if(i === s.k){ b.classList.add("benar"); b.append("✅"); }
+    else if(i === n){ b.classList.add("salah"); b.append("❌"); }
+  });
+  $("btnPetunjuk").hidden = true;
+  $("umpan").hidden = false;
+  $("umpan").textContent = n === s.k ? `Masya Allah, benar! +${POIN} poin` : `Belum tepat, tidak apa-apa. Jawaban yang benar: ${"ABCD"[s.k]}.`;
+  $("btnLanjutSoal").hidden = false;
+  $("btnLanjutSoal").textContent = sesi.i === SOAL.length-1 ? "Lihat Hasil 🏆" : "Pos Berikutnya ➜";
+  $("poin").textContent = `⭐ ${jumlahBenar(sesi.jawab)*POIN} poin`;
+  gambarPeta();
+}
+
+$("btnPetunjuk").onclick = () => $("petunjuk").hidden = false;
+$("btnLanjutSoal").onclick = () => {
+  if(sesi.i < SOAL.length-1){ sesi.i++; tulis(K_SESI, sesi); tampilSoal(); }
+  else selesai();
+};
+
+function selesai(){
+  const benar = jumlahBenar(sesi.jawab), skor = benar*POIN;
+  const data = {id:sesi.id, waktu:new Date().toISOString(), nama:sesi.nama, kelas:sesi.kelas, skor, maks:MAKS, benar,
+    jumlahSoal:SOAL.length, jawaban:sesi.jawab.map(n => "ABCD"[n]), terkirim:false};
+  const semua = baca(K_HASIL, []);
+  if(!semua.some(h => h.id === data.id)) semua.push(data);
+  const tersimpan = tulis(K_HASIL, semua);
+  buang(K_SESI);
+  tampilHasil(data);
+  if(!tersimpan) $("statusKirim").textContent = "⚠️ Browser ini tidak bisa menyimpan data. Catat skormu untuk guru.";
+  kirim(data).then(status => { if(tersimpan) $("statusKirim").textContent = PESAN_KIRIM[status]; });
+}
+
+function tampilHasil(d){
+  tampil("layarHasil");
+  const persen = d.skor / d.maks;
+  const n = persen >= .9 ? 3 : persen >= .6 ? 2 : 1;
+  $("bintang").textContent = "★".repeat(n) + "☆".repeat(3-n);
+  $("judulHasil").textContent = n === 3 ? "Masya Allah, hebat!" : n === 2 ? "Bagus, teruskan!" : "Semangat belajar lagi!";
+  $("identitas").textContent = `${d.nama} • Kelas ${d.kelas}`;
+  $("skor").textContent = `${d.skor} / ${d.maks}`;
+  $("rincian").textContent = `${d.benar} dari ${d.jumlahSoal} jawaban benar`;
+  $("statusKirim").textContent = "✅ Hasil tersimpan di perangkat ini. Sedang mengirim…";
+  $("bahas").hidden = true;
+  $("bahas").replaceChildren(...SOAL.map((s,i) => {
+    const kotak = el("div", undefined, "pesan");
+    kotak.append(el("div", `${i+1}. ${s.q}`));
+    if(s.a){ const a = el("div", s.a, "arab"); a.lang = "ar"; kotak.append(a); }
+    const j = el("div", `${d.jawaban[i] === "ABCD"[s.k] ? "✅" : "❌"} Jawaban benar: ${"ABCD"[s.k]}. `);
+    j.append(el("span", s.o[s.k], s.arabOpsi ? "arab" : ""));
+    kotak.append(j);
+    return kotak;
+  }));
+  if(n >= 2){ konfeti(80); bunyi([523,659,784,1047]); }
+}
+
+$("btnBahas").onclick = () => $("bahas").hidden = !$("bahas").hidden;
+$("btnUlang").onclick = () => { sesi = null; $("formAwal").reset(); $("kotakLanjut").hidden = true; tampil("layarAwal"); $("nama").focus(); };
+
+/* ---------- kirim ke Google Apps Script ---------- */
+const urlKirim = () => String(baca(K_URL, "") || URL_APPS_SCRIPT).trim();
+const PESAN_KIRIM = {
+  ok:"✅ Hasil tersimpan dan sudah terkirim ke guru.",
+  tanpaUrl:"✅ Hasil tersimpan di perangkat ini. (Pengiriman online belum diatur.)",
+  gagal:"✅ Hasil tersimpan di perangkat ini. Belum terkirim, akan dicoba lagi nanti."
+};
+const sedangKirim = new Map();
+
+function kirim(d){
+  const url = urlKirim();
+  if(!url) return Promise.resolve("tanpaUrl");
+  if(sedangKirim.has(d.id)) return sedangKirim.get(d.id);
+  const batas = new AbortController(), timer = setTimeout(() => batas.abort(), 20000);
+  const { terkirim, ...isi } = d;
+  // text/plain supaya browser tidak mengirim preflight, yang tidak didukung Apps Script
+  const janji = fetch(url, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(isi), signal:batas.signal})
+    .then(r => r.json())
+    .then(j => {
+      if(!j.ok) return "gagal";
+      const semua = baca(K_HASIL, []), h = semua.find(x => x.id === d.id);
+      if(h){ h.terkirim = true; tulis(K_HASIL, semua); }
+      return "ok";
+    })
+    .catch(() => "gagal")
+    .finally(() => { clearTimeout(timer); sedangKirim.delete(d.id); });
+  sedangKirim.set(d.id, janji);
+  return janji;
+}
+
+async function kirimTertunda(){
+  let ok = 0, gagal = 0;
+  for(const h of baca(K_HASIL, []).filter(x => !x.terkirim)){
+    const s = await kirim(h);
+    if(s === "ok") ok++; else { gagal++; break; }
+  }
+  return {ok, gagal};
+}
+window.addEventListener("online", () => kirimTertunda());
+
+/* ---------- panel guru ---------- */
+function pesanGuru(t){ $("pesanGuru").textContent = t; $("pesanGuru").hidden = !t; }
+function hasilTersaring(){
+  const k = $("saring").value;
+  return baca(K_HASIL, []).filter(h => !k || h.kelas === k);
+}
+function gambarRekap(){
+  const pilih = $("saring").value;
+  const daftarKelas = [...new Set(baca(K_HASIL, []).map(h => h.kelas))].sort();
+  $("saring").replaceChildren(new Option("Semua kelas",""), ...daftarKelas.map(k => new Option(k,k)));
+  $("saring").value = daftarKelas.includes(pilih) ? pilih : "";
+  const d = hasilTersaring();
+  const rata = d.length ? (d.reduce((a,h) => a+h.skor,0)/d.length).toFixed(1) : 0;
+  $("ringkas").textContent = `${d.length} hasil • rata-rata ${rata} / ${MAKS} • ${d.filter(h => !h.terkirim).length} belum terkirim`;
+  $("isiTabel").replaceChildren(...d.slice().reverse().map(h => {
+    const tr = el("tr");
+    [new Date(h.waktu).toLocaleString("id-ID",{dateStyle:"short",timeStyle:"short"}), h.nama, h.kelas, `${h.skor}/${h.maks}`, `${h.benar}/${h.jumlahSoal}`, h.terkirim ? "✅" : "⏳"]
+      .forEach(v => tr.append(el("td", v)));
+    return tr;
+  }));
+  if(!d.length){ const td = el("td","Belum ada data."); td.colSpan = 6; const tr = el("tr"); tr.append(td); $("isiTabel").append(tr); }
+}
+$("btnGuru").onclick = () => { $("pin").value = ""; $("pinSalah").hidden = true; $("dialogPin").showModal(); };
+$("btnBatalPin").onclick = () => $("dialogPin").close();
+$("formPin").addEventListener("submit", e => {
+  if($("pin").value !== PIN_GURU){ e.preventDefault(); $("pinSalah").hidden = false; return; }
+  $("urlGas").value = urlKirim(); pesanGuru(""); gambarRekap(); tampil("layarGuru");
+});
+$("saring").onchange = gambarRekap;
+$("btnTutup").onclick = () => { sesi = null; cekSesi(); tampil("layarAwal"); };
+
+function selCsv(v){
+  let t = String(v);
+  if(/^[=+\-@\t\r]/.test(t)) t = "'" + t;   // cegah rumus berbahaya di Excel
+  return '"' + t.replace(/"/g,'""') + '"';
+}
+$("btnCsv").onclick = () => {
+  const d = hasilTersaring();
+  if(!d.length) return pesanGuru("Belum ada data untuk diekspor.");
+  const baris = [["Waktu","Nama Santri","Kelas","Skor","Skor Maksimal","Jawaban Benar","Jumlah Soal",...SOAL.map((_,i) => "Soal "+(i+1)),"Terkirim"],
+    ...d.map(h => [new Date(h.waktu).toLocaleString("id-ID"),h.nama,h.kelas,h.skor,h.maks,h.benar,h.jumlahSoal,...h.jawaban,h.terkirim?"Ya":"Belum"])];
+  const blob = new Blob(["\ufeff" + baris.map(r => r.map(selCsv).join(";")).join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = el("a"); a.href = URL.createObjectURL(blob);
+  const t = new Date(), dua = x => String(x).padStart(2,"0");
+  a.download = `rekap-kuis-tauhid-${t.getFullYear()}-${dua(t.getMonth()+1)}-${dua(t.getDate())}.csv`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  pesanGuru(`${d.length} hasil diekspor.`);
+};
+$("btnHapus").onclick = () => {
+  const semua = baca(K_HASIL, []), tertunda = semua.filter(h => !h.terkirim).length;
+  if(!semua.length && !baca(K_SESI, null)) return pesanGuru("Tidak ada data untuk dihapus.");
+  if(!confirm(`Hapus SEMUA ${semua.length} hasil di perangkat ini (semua kelas)?` + (tertunda ? `\n\nPERHATIAN: ${tertunda} hasil belum terkirim.` : "") + "\n\nSebaiknya ekspor CSV dulu. Tindakan ini tidak bisa dibatalkan.")) return;
+  buang(K_HASIL); buang(K_SESI); gambarRekap(); pesanGuru("Data lokal sudah dihapus.");
+};
+$("btnSimpanUrl").onclick = () => {
+  const u = $("urlGas").value.trim();
+  if(u && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)) return pesanGuru("URL harus diawali https://script.google.com/ dan diakhiri /exec");
+  u ? tulis(K_URL, u) : buang(K_URL);
+  $("urlGas").value = urlKirim();
+  pesanGuru(urlKirim() ? "URL disimpan." : "Pengiriman online belum diatur.");
+};
+$("btnKirimUlang").onclick = async () => {
+  if(!urlKirim()) return pesanGuru("Isi dan simpan URL Apps Script dulu.");
+  $("btnKirimUlang").disabled = true; pesanGuru("Mengirim…");
+  const r = await kirimTertunda();
+  $("btnKirimUlang").disabled = false; gambarRekap();
+  pesanGuru(r.gagal ? `${r.ok} terkirim, lalu gagal. Periksa internet dan URL.` : `${r.ok} hasil terkirim. Tidak ada lagi yang tertunda.`);
+};
+
+/* ---------- mulai ---------- */
+function cekSesi(){
+  const s = baca(K_SESI, null);
+  $("kotakLanjut").hidden = !s;
+  if(s) $("teksLanjut").textContent = `Petualangan ${s.nama} (${s.kelas}) belum selesai.`;
+}
+$("btnLanjut").onclick = () => { sesi = baca(K_SESI, null); if(sesi) tampilSoal(); };
+$("btnBuang").onclick = () => { buang(K_SESI); cekSesi(); };
+$("btnSuara").onclick = () => { suara = !suara; tulis(K_SUARA, suara); ikonSuara(); };
+ikonSuara(); cekSesi(); kirimTertunda();
+</script>
+</body>
+</html>
